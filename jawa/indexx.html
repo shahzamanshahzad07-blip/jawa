@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modern One-Page Website</title>
+  <meta name="description" content="A clean, responsive one-page website template with hero, features, gallery and contact form." />
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#5eead4;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071023 0%,#07182b 100%); color:#e6eef6}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:var(--max);margin:0 auto;padding:28px}
+
+    /* header */
+    header{backdrop-filter: blur(6px); background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:12px; margin-bottom:18px}
+    .nav{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center}
+    .cta{padding:8px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#60a5fa);color:#052;font-weight:600}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;margin:26px 0}
+    .hero-card{background:var(--card);padding:26px;border-radius:18px;box-shadow:0 10px 30px rgba(2,6,23,.6)}
+    .hero h1{font-size:clamp(26px,4.6vw,44px);margin:0 0 8px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .btn-row{display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .primary{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#042;font-weight:600}
+    .ghost{background:transparent;color:var(--accent);border:1px dashed rgba(255,255,255,0.04)}
+
+    /* features */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .card{background:var(--glass);padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,0.02)}
+    .card h3{margin:0 0 6px}
+    .muted{color:var(--muted)}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+    .thumb{height:140px;border-radius:10px;background:linear-gradient(180deg,#0b1220,#071022);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+
+    /* contact */
+    form{display:grid;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:inherit}
+    textarea{min-height:100px}
+    .foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:14px}
+
+    /* footer */
+    footer{margin-top:28px;padding:18px 12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media(min-width:880px){
+      .hero{grid-template-columns:1fr 420px}
+      .hero-card{padding:36px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">MZ</div>
+          <div>
+            <div style="font-weight:700">Modern Site</div>
+            <div style="font-size:12px;color:var(--muted)">Clean · Fast · Responsive</div>
+          </div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a class="cta" href="#contact">Get Started</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h1>Beautiful, performant websites — fast.</h1>
+          <p class="muted">This template is ready to customize. It works as a single static file and includes accessible layout, responsive design and small interactive bits powered by vanilla JavaScript.</p>
+          <div class="btn-row">
+            <button class="btn primary" id="downloadBtn">Download (zip)</button>
+            <button class="btn ghost" id="previewBtn">Live preview</button>
+          </div>
+
+          <div style="margin-top:18px" id="status"></div>
+
+        </div>
+
+        <aside style="padding:16px;border-radius:14px;background:linear-gradient(180deg,#061226,#041021);box-shadow:0 8px 24px rgba(2,6,23,.6);">
+          <h3 style="margin-top:0">Quick stats</h3>
+          <ul style="list-style:none;padding:0;margin:0">
+            <li>⚡ Lightweight — single HTML file</li>
+            <li>📱 Responsive across devices</li>
+            <li>🔒 No external deps, runs offline</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="features">
+        <h2 style="margin-bottom:6px">Features</h2>
+        <div class="features">
+          <div class="card">
+            <h3>Responsive layout</h3>
+            <div class="muted">Designed to work from phones to large screens.</div>
+          </div>
+          <div class="card">
+            <h3>Accessible</h3>
+            <div class="muted">Semantic markup and focus-friendly controls.</div>
+          </div>
+          <div class="card">
+            <h3>Zero dependencies</h3>
+            <div class="muted">No frameworks — easily pasted into projects.</div>
+          </div>
+          <div class="card">
+            <h3>Customizable</h3>
+            <div class="muted">Colors, fonts, and sections are simple to edit.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <h2 style="margin-top:18px;margin-bottom:8px">Gallery</h2>
+        <div class="gallery">
+          <div class="thumb">Placeholder 1</div>
+          <div class="thumb">Placeholder 2</div>
+          <div class="thumb">Placeholder 3</div>
+          <div class="thumb">Placeholder 4</div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:18px">
+        <h2>Contact</h2>
+        <div class="card" style="padding:18px">
+          <form id="contactForm" onsubmit="return false;">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" placeholder="Email" type="email" required />
+            <textarea id="message" placeholder="Message" required></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn primary" id="sendBtn">Send message</button>
+              <div class="muted" style="font-size:13px">Or email: <a href="mailto:hello@example.com">hello@example.com</a></div>
+            </div>
+            <div id="formFeedback" style="margin-top:8px;color:var(--accent)"></div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Built with ♥️ — copy and customize freely.
+    </footer>
+  </div>
+
+  <script>
+    // Small JS to make the template a little interactive
+    const status = document.getElementById('status');
+    const previewBtn = document.getElementById('previewBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const form = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    previewBtn.addEventListener('click', ()=>{
+      // simple smooth scroll to contact as "preview"
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+      status.textContent = 'Scrolled to contact section — preview mode.';
+      setTimeout(()=>status.textContent='',2500);
+    });
+
+    downloadBtn.addEventListener('click', ()=>{
+      // create a blob from the page HTML and trigger download of a single-file site
+      const html = `<!doctype html>` + document.documentElement.innerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      status.textContent = 'Downloaded index.html — open it in any browser.';
+      setTimeout(()=>status.textContent='',2800);
+    });
+
+    form.addEventListener('submit', ()=>{})
+    document.getElementById('sendBtn').addEventListener('click', ()=>{
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        feedback.style.color = '#fca5a5';
+        feedback.textContent = 'Please fill all fields.';
+        return;
+      }
+      // simulate a send
+      feedback.style.color = 'var(--accent)';
+      feedback.textContent = 'Message sent (simulated). Thank you — we will reply at ' + email + '.';
+      // reset after a short pause
+      setTimeout(()=>{document.getElementById('name').value='';document.getElementById('email').value='';document.getElementById('message').value='';},900);
+    });
+
+    // enhance: keyboard focus outline for accessibility
+    document.body.addEventListener('keydown', (e)=>{
+      if(e.key === 'Tab') document.documentElement.style.setProperty('--focus-visible','1');
+    });
+  </script>
+
+
+</body>
+</html>

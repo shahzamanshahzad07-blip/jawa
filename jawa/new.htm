@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    // Hardcoded products (in a real app, fetch from API)
+const products = [
+    { id: 1, name: 'Laptop', price: 999, image: 'https://via.placeholder.com/250x150?text=Laptop' },
+    { id: 2, name: 'Phone', price: 599, image: 'https://via.placeholder.com/250x150?text=Phone' },
+    { id: 3, name: 'Headphones', price: 199, image: 'https://via.placeholder.com/250x150?text=Headphones' },
+    { id: 4, name: 'Tablet', price: 399, image: 'https://via.placeholder.com/250x150?text=Tablet' }
+];
+<p>iuhiuh</p>kjhbhb
+// DOM elementp\
+const productsSection = document.getElementById('products');
+const cartSection = document.getElementById('cart');
+const checkoutSection = document.getElementById('checkout');
+const cartBtn = document.getElementById('cart-btn');
+const cartCount = document.getElementById('cart-count');
+const cartItems = document.getElementById('cart-items');
+const cartTotal = document.getElementById('cart-total');
+const checkoutBtn = document.getElementById('checkout-btn');
+const backBtn = document.getElementById('back-btn');
+const checkoutForm = document.getElementById('checkout-form');
+const backToCartBtn = document.getElementById('back-to-cart-btn');
+
+// Load cart from local storage
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+updateCartDisplay();
+
+// Render products
+products.forEach(product => {
+    const productDiv = document.createElement('div');
+    productDiv.className = 'product';
+    productDiv.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>$${product.price}</p>
+        <button onclick="addToCart(${product.id})">Add to Cart</button>
+    `;
+    productsSection.appendChild(productDiv);
+});
+
+ Add to cart
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+    saveCart();
+    updateCartDisplay();
+}
+
+// Update cart display
+function updateCartDisplay() {
+    cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        itemDiv.innerHTML = `
+            <span>${item.name} (x${item.quantity})</span>
+            <span>$${item.price * item.quantity}</span>
+            <button onclick="removeFromCart(${item.id})">Remove</button>
+        `;
+        cartItems.appendChild(itemDiv);
+    });
+    cartTotal.textContent = total;
+}
+
+// Remove from cart
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    saveCart();
+    updateCartDisplay();
+}
+
+// Save cart to local storage
+function saveCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// Event listeners
+cartBtn.addEventListener('click', () => {
+    productsSection.classList.add('hidden');
+    cartSection.classList.remove('hidden');
+    checkoutSection.classList.add('hidden');
+});
+
+backBtn.addEventListener('click', () => {
+    cartSection.classList.add('hidden');
+    productsSection.classList.remove('hidden');
+});
+
+checkoutBtn.addEventListener('click', () => {
+    if (cart.length === 0) {
+        alert('Cart is empty!');
+        return;
+    }
+    cartSection.classList.add('hidden');
+    checkoutSection.classList.remove('hidden');
+});
+
+backToCartBtn.addEventListener('click', () => {
+    checkoutSection.classList.add('hidden');
+    cartSection.classList.remove('hidden');
+});
+
+checkoutForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Order placed! (This is a mock checkout. In a real site, integrate payments.)');
+    cart = [];
+    saveCart();
+    updateCartDisplay();
+    checkoutSection.classList.add('hidden');
+    productsSection.classList.remove('hidden');
+});
+
+</body>
+</html>
